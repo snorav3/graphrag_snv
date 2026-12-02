@@ -1,7 +1,10 @@
+from dotenv import load_dotenv
 from langchain_neo4j import GraphCypherQAChain, Neo4jGraph
 from langchain_ollama import ChatOllama
 
-from gr2neo4j.questions import QUESTIONS
+from gr_commons.questions.naive_questions import QUESTIONS
+
+load_dotenv()
 
 
 def setup_graph_rag(graph: Neo4jGraph, chat_model):

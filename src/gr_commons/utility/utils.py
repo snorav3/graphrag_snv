@@ -1,4 +1,13 @@
+import functools
 import re
+
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
+
+from gr_commons.constants import LLM_MODEL
+from gr_searches.model.models_4_ls import ExtractionResult
+
+load_dotenv()
 
 
 def collect_wikipedia_links(file_path: str) -> list[str]:
@@ -50,3 +59,25 @@ def collect_questions(file_path: str) -> list[str]:
     print(f"[Fájlkezelő] Talált kérdések száma: {len(quests)}")
 
     return quests
+
+##################################################################################################################################
+
+def pretty_print(result: ExtractionResult) -> None:
+    print("Entities:")
+
+    for r in result.entities:
+        print(f"\t- {r.text} [{r.label}]: {r.description}")
+
+    print("\nRelationships:")
+    for r in result.relationships:
+        print(f"\t- {r.source} -> {r.target} [{r.strength}]: {r.description}")
+
+##################################################################################################################################
+
+@functools.cache
+def _token_counter() -> ChatOpenAI:
+    return ChatOpenAI(model=LLM_MODEL)
+
+
+def count_tokens(text: str) -> int:
+    return _token_counter().get_num_tokens(text)

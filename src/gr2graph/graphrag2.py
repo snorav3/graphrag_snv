@@ -3,14 +3,14 @@ import os
 from dotenv import load_dotenv
 from langchain_neo4j import Neo4jGraph
 
-from gr1naivrag.collectors import collect_wikipedia_links
-from gr2neo4j.populate_graph_db import (
+from gr_commons.utility.utils import collect_wikipedia_links
+from gr2neo4j.graph_upsert import (
     set_constraints,
     upsert_domain_graph,
 #    upsert_graph_from_wiki_pages,
     upsert_graph_from_wiki_urls,
 )
-from gr2neo4j.query_graph_db import run_diagnostic_report, setup_graph_rag
+from gr2neo4j.graph_query import run_diagnostic_report, setup_graph_rag
 from gr2neo4j.questions import QUESTIONS
 
 #from gr2neo4j.wikis import WIKI_PAGES

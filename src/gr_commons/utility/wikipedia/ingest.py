@@ -10,7 +10,7 @@ from langchain_core.runnables import chain
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_text_splitters.base import TextSplitter
 
-from gr1naivrag.collectors import collect_wikipedia_links
+from gr_commons.utility.utils import collect_wikipedia_links
 
 SOURCES_FILE_PATH = "README.md"
 

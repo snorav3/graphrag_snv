@@ -4,9 +4,9 @@ from fastapi import FastAPI
 #from langchain.chains.retrieval import create_retrieval_chain
 from pydantic import BaseModel
 
-from gr1naivrag.collectors import collect_questions
-from gr1naivrag.ingester import ingest_wikipedia_links_flat
-from gr1naivrag.my_qdrant import LocalRagWithQdrant
+from gr_commons.utility.utils import collect_questions
+from gr_commons.utility.wikipedia.ingest import ingest_wikipedia_links_flat
+from gr_commons.connections.vectors.vector import LocalRagWithQdrant
 
 QDRANT_URL = "http://localhost:6333"
 COLLECTION_NAME = "wikipedia_rag"

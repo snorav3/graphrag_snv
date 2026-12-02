@@ -11,10 +11,11 @@ from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
 from qdrant_client.http.models import Distance, VectorParams
 
+from gr_commons.constants import LLM_MODEL
+from gr_searches.model.models_4_ls import EMBEDDING_MODEL
+
 QDRANT_URL = "http://localhost:6333"
 COLLECTION_NAME = "wikipedia_rag"
-EMBEDDING_MODEL = "granite-embedding:278m"
-LLM_MODEL = "qwen2.5:0.5b"
 #OLLAMA_URL = "http://localhost:11434"
 
 

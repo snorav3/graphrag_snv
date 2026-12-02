@@ -1,13 +1,13 @@
 #import time
 #from datetime import datetime
-
 #import wikipedia
 #from langchain_community.document_loaders import WikipediaLoader
+#from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 from langchain_community.graphs import Neo4jGraph
 
-#from langchain_text_splitters import RecursiveCharacterTextSplitter
-from gr1naivrag.ingester import ingest_wikipedia_links
-from gr2neo4j.cyphers import CONSTRAINT_CYPHERS, SEED_CYPHERS
+from gr_commons.data.cyphers import CONSTRAINT_CYPHERS, SEED_CYPHERS
+from gr_commons.utility.wikipedia.ingest import ingest_wikipedia_links
 
 
 def set_constraints(graph: Neo4jGraph):
